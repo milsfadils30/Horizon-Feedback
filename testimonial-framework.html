@@ -1,0 +1,498 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Share Your Feedback | Horizon Media</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(to bottom, #7EC8E3 0%, #0a1628 100%);
+      min-height: 100vh;
+      color: #ffffff;
+      padding: 48px 16px 64px;
+    }
+
+    .page-logo {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 36px;
+    }
+    .page-logo img {
+      height: 144px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .card {
+      max-width: 680px;
+      margin: 0 auto;
+      background: rgba(5, 11, 24, 0.72);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255,255,255,0.10);
+      border-radius: 18px;
+      padding: 48px 40px;
+    }
+
+    @media (max-width: 600px) {
+      .card { padding: 32px 20px; }
+    }
+
+    .intro {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .intro h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 14px;
+      color: #ffffff;
+    }
+    .intro p {
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.75);
+      line-height: 1.7;
+    }
+
+    .section {
+      margin-bottom: 36px;
+    }
+
+    .section-label {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+
+    /* Stars */
+    .stars {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .star {
+      font-size: 2rem;
+      cursor: pointer;
+      color: transparent;
+      -webkit-text-stroke: 2px #d4a017;
+      transition: color 0.15s, transform 0.1s;
+      user-select: none;
+      line-height: 1;
+    }
+    .star.filled {
+      color: #d4a017;
+      -webkit-text-stroke: 2px #d4a017;
+    }
+    .star:hover { transform: scale(1.15); }
+    .star-hint {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.5);
+      margin-top: 4px;
+    }
+
+    /* Option boxes */
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .option-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 16px;
+      border: 1.5px solid rgba(255,255,255,0.18);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s;
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.85);
+      background: rgba(255,255,255,0.04);
+      user-select: none;
+    }
+    .option-box:hover {
+      border-color: rgba(126,200,227,0.55);
+      background: rgba(126,200,227,0.07);
+    }
+    .option-box.selected {
+      border-color: #7EC8E3;
+      background: rgba(126,200,227,0.14);
+      color: #ffffff;
+    }
+    .option-check {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .option-box.selected .option-check {
+      border-color: #7EC8E3;
+      background: #7EC8E3;
+    }
+    .option-check svg {
+      display: none;
+      width: 11px;
+      height: 11px;
+    }
+    .option-box.selected .option-check svg { display: block; }
+
+    /* Text areas */
+    textarea, .optional-text {
+      width: 100%;
+      background: rgba(255,255,255,0.06);
+      border: 1.5px solid rgba(255,255,255,0.15);
+      border-radius: 10px;
+      padding: 14px 16px;
+      color: #ffffff;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      resize: vertical;
+      transition: border-color 0.2s;
+      outline: none;
+    }
+    textarea::placeholder, .optional-text::placeholder {
+      color: rgba(255,255,255,0.35);
+    }
+    textarea:focus, .optional-text:focus {
+      border-color: rgba(126,200,227,0.6);
+      background: rgba(255,255,255,0.08);
+    }
+    .optional-text {
+      margin-top: 12px;
+      height: 80px;
+    }
+    textarea { min-height: 110px; }
+
+    /* Submit */
+    .submit-wrap {
+      text-align: center;
+      margin-top: 40px;
+    }
+    .submit-btn {
+      display: inline-block;
+      padding: 15px 48px;
+      background: linear-gradient(135deg, #7EC8E3 0%, #3b8fb5 100%);
+      color: #0a1628;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 0.95rem;
+      letter-spacing: 0.04em;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.15s;
+    }
+    .submit-btn:hover { opacity: 0.9; transform: translateY(-1px); }
+    .submit-btn:active { transform: translateY(0); }
+
+    /* Closing */
+    .closing {
+      max-width: 680px;
+      margin: 40px auto 0;
+      text-align: center;
+      padding: 0 20px;
+    }
+    .closing p {
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.75);
+      line-height: 1.8;
+      margin-bottom: 18px;
+    }
+    .closing .contact-line {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.55);
+      margin-bottom: 6px;
+    }
+    .footer-logo {
+      display: flex;
+      justify-content: center;
+      margin-top: 28px;
+    }
+    .footer-logo img {
+      height: 56px;
+      width: auto;
+      object-fit: contain;
+      opacity: 0.8;
+    }
+
+    /* Success message */
+    .success-msg {
+      display: none;
+      text-align: center;
+      padding: 32px;
+    }
+    .success-msg h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+    .success-msg p {
+      color: rgba(255,255,255,0.7);
+      font-size: 0.95rem;
+      line-height: 1.7;
+    }
+
+    input[type="hidden"] { display: none; }
+
+    /* Text inputs */
+    input[type="text"], input[type="email"] {
+      width: 100%;
+      background: rgba(255,255,255,0.06);
+      border: 1.5px solid rgba(255,255,255,0.15);
+      border-radius: 10px;
+      padding: 14px 16px;
+      color: #ffffff;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      transition: border-color 0.2s;
+      outline: none;
+    }
+    input[type="text"]::placeholder, input[type="email"]::placeholder {
+      color: rgba(255,255,255,0.35);
+    }
+    input[type="text"]:focus, input[type="email"]:focus {
+      border-color: rgba(126,200,227,0.6);
+      background: rgba(255,255,255,0.08);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-logo">
+    <img src="horizon_logo_transparent.png" alt="Horizon Media Logo" />
+  </div>
+
+  <div class="card" id="form-card">
+    <div class="intro">
+      <h1>Thanks for giving Horizon Media a shot.</h1>
+      <p>This will take 5 minutes. Your feedback helps us improve and means a lot to us as a growing agency.</p>
+    </div>
+
+    <form id="feedback-form" action="https://formspree.io/f/mgojonge" method="POST">
+
+      <!-- Hidden fields for star rating and option selections -->
+      <input type="hidden" name="overall_rating" id="rating-value" value="" />
+      <input type="hidden" name="met_expectations" id="expectations-value" value="" />
+      <input type="hidden" name="noticed_results" id="results-value" value="" />
+      <input type="hidden" name="would_recommend" id="recommend-value" value="" />
+
+      <!-- Contact fields -->
+      <div class="section">
+        <div class="section-label">Business Name</div>
+        <input type="text" name="business_name" placeholder="Your business name" required />
+      </div>
+
+      <div class="section">
+        <div class="section-label">Your Name</div>
+        <input type="text" name="your_name" placeholder="Your full name" required />
+      </div>
+
+      <div class="section">
+        <div class="section-label">Business Email</div>
+        <input type="email" name="business_email" placeholder="you@yourbusiness.com" required />
+      </div>
+
+      <!-- Section 1: Star Rating -->
+      <div class="section">
+        <div class="section-label">How would you rate your experience with Horizon Media?</div>
+        <div class="stars" id="stars">
+          <span class="star" data-val="1">&#9733;</span>
+          <span class="star" data-val="2">&#9733;</span>
+          <span class="star" data-val="3">&#9733;</span>
+          <span class="star" data-val="4">&#9733;</span>
+          <span class="star" data-val="5">&#9733;</span>
+        </div>
+        <div class="star-hint">(5 stars = exceeded expectations)</div>
+      </div>
+
+      <!-- Section 2: Expectations -->
+      <div class="section">
+        <div class="section-label">Did Horizon Media meet your expectations?</div>
+        <div class="options" id="expectations-options">
+          <div class="option-box" data-group="expectations" data-val="Yes, and exceeded them">
+            <div class="option-check"><svg viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,9 11,1" stroke="#0a1628" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            Yes, and exceeded them
+          </div>
+          <div class="option-box" data-group="expectations" data-val="Yes">
+            <div class="option-check"><svg viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,9 11,1" stroke="#0a1628" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            Yes
+          </div>
+          <div class="option-box" data-group="expectations" data-val="Not quite">
+            <div class="option-check"><svg viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,9 11,1" stroke="#0a1628" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            Not quite
+          </div>
+        </div>
+        <textarea class="optional-text" name="expectations_explanation" placeholder="Brief explanation..." style="margin-top:12px;min-height:80px;"></textarea>
+      </div>
+
+      <!-- Section 3: Results -->
+      <div class="section">
+        <div class="section-label">Did you notice a significant difference in website visits and enquiries by the end of the trial?</div>
+        <div class="options" id="results-options">
+          <div class="option-box" data-group="results" data-val="Yes">
+            <div class="option-check"><svg viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,9 11,1" stroke="#0a1628" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            Yes
+          </div>
+          <div class="option-box" data-group="results" data-val="Sort of">
+            <div class="option-check"><svg viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,9 11,1" stroke="#0a1628" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            Sort of
+          </div>
+          <div class="option-box" data-group="results" data-val="Not yet">
+            <div class="option-check"><svg viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,9 11,1" stroke="#0a1628" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            Not yet
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 4: Impact -->
+      <div class="section">
+        <div class="section-label">What's the biggest difference Horizon Media made to your agency?</div>
+        <textarea name="biggest_impact" placeholder="e.g. We saw more enquiries coming through our website and had more people reaching out directly from our ads."></textarea>
+      </div>
+
+      <!-- Section 5: Improvements -->
+      <div class="section">
+        <div class="section-label">Is there anything you'd improve?</div>
+        <textarea name="improvements" placeholder="e.g. We would have liked more frequent updates throughout the trial."></textarea>
+      </div>
+
+      <!-- Section 6: Recommendation -->
+      <div class="section">
+        <div class="section-label">Would you recommend Horizon Media to another business?</div>
+        <div class="options" id="recommend-options">
+          <div class="option-box" data-group="recommend" data-val="Yes, without hesitation">
+            <div class="option-check"><svg viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,9 11,1" stroke="#0a1628" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            Yes, without hesitation
+          </div>
+          <div class="option-box" data-group="recommend" data-val="Maybe">
+            <div class="option-check"><svg viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,9 11,1" stroke="#0a1628" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            Maybe
+          </div>
+          <div class="option-box" data-group="recommend" data-val="Not at this stage">
+            <div class="option-check"><svg viewBox="0 0 12 10" fill="none"><polyline points="1,5 4.5,9 11,1" stroke="#0a1628" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+            Not at this stage
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 7: Experience -->
+      <div class="section">
+        <div class="section-label">In your own words, how would you describe your experience with Horizon Media?</div>
+        <textarea name="experience_description" placeholder="e.g. Horizon Media were professional, easy to work with, and delivered results we hadn't seen before with our previous marketing efforts."></textarea>
+      </div>
+
+      <div class="submit-wrap">
+        <button type="submit" class="submit-btn">Submit Feedback</button>
+      </div>
+    </form>
+
+    <div class="success-msg" id="success-msg">
+      <h2>Thank you for your feedback!</h2>
+      <p>We've received your response and we're truly grateful for your time.</p>
+    </div>
+  </div>
+
+  <!-- Closing section -->
+  <div class="closing" id="closing-section">
+    <p>Thank you for taking the time to share your feedback.<br>It means the world to us as a growing agency. We genuinely enjoyed working with you and we can't wait to keep working with you and build your agency forward.</p>
+    <div class="contact-line">horizonmedia226@gmail.com</div>
+    <div class="contact-line">@horizonmedia226</div>
+  </div>
+
+  <div class="footer-logo">
+    <img src="horizon_logo_transparent.png" alt="Horizon Media Logo" />
+  </div>
+
+  <script>
+    // Stars
+    const stars = document.querySelectorAll('.star');
+    const ratingInput = document.getElementById('rating-value');
+    let currentRating = 0;
+
+    stars.forEach(star => {
+      star.addEventListener('click', () => {
+        currentRating = parseInt(star.dataset.val);
+        ratingInput.value = currentRating + ' stars';
+        updateStars(currentRating);
+      });
+      star.addEventListener('mouseenter', () => updateStars(parseInt(star.dataset.val)));
+      star.addEventListener('mouseleave', () => updateStars(currentRating));
+    });
+
+    function updateStars(n) {
+      stars.forEach(s => {
+        const v = parseInt(s.dataset.val);
+        s.classList.toggle('filled', v <= n);
+      });
+    }
+
+    // Option boxes
+    const groupMap = {
+      expectations: 'expectations-value',
+      results: 'results-value',
+      recommend: 'recommend-value'
+    };
+
+    document.querySelectorAll('.option-box').forEach(box => {
+      box.addEventListener('click', () => {
+        const group = box.dataset.group;
+        document.querySelectorAll(`.option-box[data-group="${group}"]`).forEach(b => b.classList.remove('selected'));
+        box.classList.add('selected');
+        const inputId = groupMap[group];
+        if (inputId) document.getElementById(inputId).value = box.dataset.val;
+      });
+    });
+
+    // Form submission via fetch (no page reload)
+    const form = document.getElementById('feedback-form');
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = form.querySelector('.submit-btn');
+      btn.textContent = 'Sending...';
+      btn.disabled = true;
+
+      try {
+        const data = new FormData(form);
+        const response = await fetch(form.action, {
+          method: 'POST',
+          body: data,
+          headers: { 'Accept': 'application/json' }
+        });
+
+        if (response.ok) {
+          form.style.display = 'none';
+          document.getElementById('success-msg').style.display = 'block';
+        } else {
+          btn.textContent = 'Submit Feedback';
+          btn.disabled = false;
+          alert('Something went wrong. Please try again.');
+        }
+      } catch {
+        btn.textContent = 'Submit Feedback';
+        btn.disabled = false;
+        alert('Network error. Please try again.');
+      }
+    });
+  </script>
+</body>
+</html>
+
+
